@@ -1,0 +1,77 @@
+{
+  "generated_at_utc": "2026-12-18T10:43:32+00:00",
+  "project_root": ".",
+  "datasets": {
+    "instrumented_sci_mri": {
+      "proposal_name": "Instrumented Spinal Cord T1/T2w MRI (Mendeley, CC BY 4.0)",
+      "source_folder_original": "Dataset of Instrumented Spinal Cord T1T2-weighted MRI Scans",
+      "project_data_path": "data/instrumented_sci_mri",
+      "n_items": 101,
+      "by_group": {
+        "CSM": 39,
+        "Controls": 50,
+        "SCI": 12
+      },
+      "usable_cord_training": 99,
+      "usable_level_analysis": 76,
+      "notes": "Contains T1/T2 images, binary cord masks and vertebral-level label masks. NO lesion ground-truth masks. See quality_flags in manifest."
+    },
+    "cervical_ms_lesion": {
+      "proposal_name": "Cervical spinal cord + MS-lesion MRI (Mendeley)",
+      "source_folder_original": "Dataset for the Segmentation of Cervical Spinal Cord and Cervical MS Lesions",
+      "project_data_path": "data/cervical_ms_lesion",
+      "n_slices": 231,
+      "n_patients": 87,
+      "mask_values": {
+        "0": "background",
+        "128": "lesion",
+        "255": "spinal cord"
+      },
+      "notes": "2D axial PNG slices (320x250 or 320x270). Inner zips extracted in place."
+    },
+    "spine_generic": {
+      "proposal_name": "Spine-Generic (multi-centre T1w/T2w, Zenodo/open)",
+      "source_folder_original": "data-multi-subject (OpenNeuro ds002902 v1.0.0)",
+      "project_data_path": "data/spine_generic",
+      "n_subjects": 267,
+      "usable": 267,
+      "notes": "Full BIDS multi-subject dataset, 267 subjects with T1w/T2w and T2w/T1w SC_seg labels. Large (52 GB); prune to T2w + SC labels if disk-limited."
+    },
+    "openneuro_whole_spine": {
+      "proposal_name": "OpenNeuro spinal-cord datasets - whole-spine (ds005616)",
+      "source_folder_original": "open_neuro(testing_data, T1)-20261218T055003Z-1-001/open_neuro(testing_data, T1)",
+      "project_data_path": "data/openneuro_whole_spine",
+      "n_subjects": 16,
+      "usable_t2w": 15,
+      "notes": "Image-only (no masks). Exclude sub-unfErssm024 (0-byte T1w, no T2w)."
+    },
+    "openneuro_autozshim_t2": {
+      "proposal_name": "OpenNeuro spinal-cord datasets - AutomatedZShimSpinalCord (ds004068)",
+      "source_folder_original": "open_neuro(testing_data, T2)-20261218T055003Z-1-001/open_neuro(testing_data, T2)",
+      "project_data_path": "data/openneuro_autozshim_t2",
+      "n_subjects": 8,
+      "usable_t2w": 7,
+      "notes": "Mostly fMRI z-shim study; image-only (no masks). Only 7 subjects have T2w (sub-ZS041 has none). 2 zero-byte bold files in sub-ZS041 are irrelevant."
+    },
+    "odc_sci_neurological": {
+      "proposal_name": "ODC-SCI public data sets - neurological measurements for clinical risk prediction",
+      "source_folder_original": "neurological measurements for clinical risk prediction-20261218T055007Z-1-001/neurological measurements for clinical risk prediction",
+      "project_data_path": "data/odc_neurological",
+      "notes": "Tabular only (odc-sci_1282.csv, 61 rows x 67 cols). IDs SCI-NPxx; no patient-level link to MRI datasets."
+    },
+    "odc_sci_recovery": {
+      "proposal_name": "ODC-SCI public data sets - recovery-related outcomes",
+      "source_folder_original": "recovery-related outcomes-20261218T074912Z-1-001/recovery-related outcomes",
+      "project_data_path": "data/odc_recovery",
+      "notes": "Tabular only (odc-sci_1479.csv, 115 rows x 458 cols). IDs studyid; no patient-level link to MRI datasets."
+    }
+  },
+  "missing": {
+    "sciseg_weights": {
+      "proposal_name": "SCIseg pre-trained weights (GitHub / Spinal Cord Toolbox)",
+      "status": "downloaded_to_weights_dir",
+      "url": "https://github.com/ivadomed/model_seg_sci/releases/download/r20240729/model_SCIsegV2_r20240729.zip",
+      "sct_task": "sct_deepseg lesion_sci_t2"
+    }
+  }
+}

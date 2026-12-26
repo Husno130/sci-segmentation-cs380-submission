@@ -1,0 +1,28 @@
+# Core (install with the right PyTorch build for CPU or CUDA)
+# Example for CUDA GPU (RTX 3060/3070, CUDA 12.1):
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
+# Example for CPU-only:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+torch>=2.1
+torchvision>=0.16
+
+monai>=1.3
+nibabel>=5.1
+SimpleITK>=2.3
+numpy>=1.26
+scipy>=1.11
+scikit-image>=0.22
+scikit-learn>=1.3
+pandas>=2.0
+Pillow>=10.0
+opencv-python-headless>=4.8
+matplotlib>=3.8
+seaborn>=0.13
+tqdm>=4.66
+PyYAML>=6.0
+streamlit>=1.30
+tensorboard>=2.15
+
+# Optional: nnU-Net-style baseline / SCIseg inference
+# nnunetv2>=2.4
+# (SCIseg can instead be run via Spinal Cord Toolbox `sct_deepseg lesion_sci_t2`)

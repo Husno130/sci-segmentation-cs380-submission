@@ -1,0 +1,8 @@
+dataset_key,proposal_name,file,role,n_rows,n_columns
+odc_neurological,ODC-SCI neurological measurements for clinical risk prediction,odc-sci_1282.csv,data,61,67
+odc_neurological,ODC-SCI neurological measurements for clinical risk prediction,odc-sci_1282_dict.csv,dictionary,67,9
+odc_neurological,ODC-SCI neurological measurements for clinical risk prediction,odc-sci_1282_dictionary.csv,dictionary,67,9
+odc_recovery,ODC-SCI recovery-related outcomes,odc-sci_1479.csv,data,115,458
+odc_recovery,ODC-SCI recovery-related outcomes,odc-sci_1479_dict.csv,dictionary,458,9
+odc_recovery,ODC-SCI recovery-related outcomes,odc-sci_1479_dictionary.csv,dictionary,458,9
+odc_recovery,ODC-SCI recovery-related outcomes,QoL_TRACKSCI_DatasetDeIDReviewRecord_2025-11-19.pdf,pdf_documentation,,

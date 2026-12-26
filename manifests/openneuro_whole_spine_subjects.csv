@@ -1,0 +1,17 @@
+subject_id,t1w_bytes,t2w_bytes,usable_t2w,notes
+sub-unfErssm024,0,0,False,0-byte T1w; no T2w
+sub-unfErssm025,34420351,11561602,True,
+sub-unfErssm026,38323570,12407267,True,
+sub-unfErssm027,35380379,10816461,True,
+sub-unfErssm028,38005057,12389085,True,
+sub-unfErssm029,37399561,12362397,True,
+sub-unfErssm030,35314544,10180582,True,
+sub-unfErssm031,35033941,11347582,True,
+sub-unfPain001,38637619,12762891,True,
+sub-unfPain002,36165890,11558108,True,
+sub-unfPain003,35471727,11281721,True,
+sub-unfPain004,35451509,11273522,True,
+sub-unfPain005,35791072,11987084,True,
+sub-unfPain006,34602428,11040836,True,
+sub-unfSCT001,35883656,11739947,True,
+sub-unfSCT002,27315556,11744883,True,

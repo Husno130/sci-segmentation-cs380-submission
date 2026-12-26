@@ -1,0 +1,6 @@
+# Prototype-only requirements (Streamlit dashboard; no GPU / deep-learning stack needed)
+streamlit>=1.30
+numpy>=1.26
+pandas>=2.0
+matplotlib>=3.8
+Pillow>=10.0

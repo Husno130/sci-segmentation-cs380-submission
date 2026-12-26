@@ -1,0 +1,11 @@
+name: sci_seg
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.10
+  - pip
+  - pip:
+      - -r requirements.txt
+# After creating the environment install the CUDA PyTorch build matching your GPU:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121

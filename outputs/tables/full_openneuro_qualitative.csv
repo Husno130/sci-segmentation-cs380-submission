@@ -1,0 +1,3 @@
+dataset,subject_id,cord_volume_mm3_sciseg,pred_lesion_volume_mm3,n_slices
+whole-spine_ds005616,sub-unfErssm025,24418,272,441
+whole-spine_ds005616,sub-unfErssm026,22157,417,473

@@ -1,0 +1,4 @@
+{
+  "best_single": "ms_unet2d_scratch",
+  "best_all": "ms_multichannel2d"
+}

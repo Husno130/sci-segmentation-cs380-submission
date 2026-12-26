@@ -1,0 +1,6 @@
+model,TP,FP,FN,TN,G,P
+ms_attention2d,1104,239,596,299117,1700,1343
+ms_multichannel2d,1314,197,386,299159,1700,1511
+ms_nnunet_style2d,1103,129,597,299227,1700,1232
+ms_unet2d_cordpretrained,1094,191,606,299165,1700,1285
+ms_unet2d_scratch,1268,259,432,299097,1700,1527

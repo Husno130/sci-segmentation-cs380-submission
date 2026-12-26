@@ -1,0 +1,2 @@
+n_total,n_train,n_test,n_features,mlp_auc,mlp_f1,mlp_acc,logreg_auc,target
+106,79,27,29,0.9603174603174603,0.8947368421052632,0.8518518518518519,0.9365079365079365,aisgradelast_rec2

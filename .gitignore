@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+
+# Local datasets (not part of the repository)
+data/
+!data/.gitkeep
+
+# Local prototype environment, baseline weights and local submission packaging
+.venv/
+weights/
+submission/
+
+# Smoke-test artifacts are local only; full-run artifacts are tracked
+outputs/logs/smoke_*

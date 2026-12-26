@@ -1,0 +1,9 @@
+subject_id,t1w_bytes,t2w_bytes,usable_t2w,notes
+sub-ZS041,0,0,False,no T1w; no T2w
+sub-ZS042,0,6923835,True,no T1w
+sub-ZS043,0,6768521,True,no T1w
+sub-ZS044,0,7556500,True,no T1w
+sub-ZS045,0,6973891,True,no T1w
+sub-ZS046,0,7359384,True,no T1w
+sub-ZS047,0,7071927,True,no T1w
+sub-ZS048,0,6937433,True,no T1w

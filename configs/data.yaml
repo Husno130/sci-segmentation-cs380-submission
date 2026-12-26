@@ -1,0 +1,98 @@
+# Data configuration for SCI Segmentation project.
+# All paths are relative to the project root, so the folder is portable.
+# Place the datasets at data/<key> (regular folders or symlinks to local copies).
+# Large data are not committed to git.
+project_root: .
+
+paths:
+  data_root: data
+  manifests_dir: manifests
+  outputs_dir: outputs
+  checkpoints_dir: outputs/checkpoints
+  predictions_dir: outputs/predictions
+  weights_dir: weights
+  sciseg_weights_zip: weights/sciseg/model_SCIsegV2_r20240729.zip
+
+datasets:
+  instrumented_sci_mri:
+    proposal_name: "Instrumented Spinal Cord T1/T2w MRI (Mendeley, CC BY 4.0)"
+    path: data/instrumented_sci_mri
+    manifest: manifests/instrumented_sci_mri.csv
+    role: "SCI-domain T2w MRI + binary cord masks + vertebral-level labels; NO lesion masks"
+    files:
+      t2w: "MAVT2N4.nii"           # T2-weighted image (shape 56x256x256, 1.2x1.25x1.25 mm)
+      t12t2: "t12t2.nii"           # T1 registered to T2 space
+      cord_mask: "KMK_seg_T2space.nii"
+      level_mask: "KMK_seg_T2space_labeled.nii"   # vertebral levels, NOT lesion
+    groups: ["Controls", "CSM", "SCI"]
+    # Use manifest columns quality_flags / usable_cord_training to filter.
+    # Known dirty subjects: CSM/13 (missing binary mask), CSM/103 (non-binary mask +
+    # label values x6), severe label spill: CSM/45, CSM/37, SCI/31, Controls/72,
+    # CSM/46, Controls/21, CSM/27, CSM/39, SCI/25, CSM/65, Controls/83.
+    # 99/101 usable_cord_training; 76/101 usable_level_analysis (see manifest).
+    sct_biomarker_note: "SCI T2w scans for SCIseg reference predictions, pseudo-labelling and evaluation"
+
+  cervical_ms_lesion:
+    proposal_name: "Cervical spinal cord + MS-lesion MRI (Mendeley)"
+    path: data/cervical_ms_lesion
+    manifest: manifests/cervical_ms_slices.csv
+    patient_manifest: manifests/cervical_ms_patients.csv
+    role: "Lesion-segmentation pretraining (2D axial slices)"
+    image_dir: images/image
+    mask_dir: "ground truth masks/mask"
+    label_values:
+      background: 0
+      lesion: 128
+      cord: 255
+    n_slices: 231
+    n_patients: 87
+    note: "2D only; split by patient_id"
+
+  spine_generic:
+    proposal_name: "Spine-Generic (multi-centre T1w/T2w)"
+    path: data/spine_generic
+    manifest: manifests/spine_generic_subjects.csv
+    role: "Cord-segmentation pretraining and normative baselines (267 subjects)"
+    t2w_pattern: "sub-*/anat/*_T2w.nii.gz"
+    t1w_pattern: "sub-*/anat/*_T1w.nii.gz"
+    cord_label_pattern: "derivatives/labels/sub-*/anat/*_T2w_label-SC_seg.nii.gz"
+    note: "52 GB full BIDS tree; prune to T2w + SC labels if disk-limited."
+
+  openneuro_whole_spine:
+    proposal_name: "OpenNeuro spinal-cord datasets - whole-spine (ds005616)"
+    path: data/openneuro_whole_spine
+    manifest: manifests/openneuro_whole_spine_subjects.csv
+    role: "Generalization testing (image-only, no masks)"
+    exclusion: ["sub-unfErssm024"]   # 0-byte T1w, no T2w
+    usable_t2w_subjects: 15
+
+  openneuro_autozshim_t2:
+    proposal_name: "OpenNeuro spinal-cord datasets - AutomatedZShimSpinalCord (ds004068)"
+    path: data/openneuro_autozshim_t2
+    manifest: manifests/openneuro_autozshim_subjects.csv
+    role: "Generalization testing (image-only, no masks)"
+    exclusion: ["sub-ZS041"]          # no T2w; 2 zero-byte bold files irrelevant
+    usable_t2w_subjects: 7
+
+  odc_sci_neurological:
+    proposal_name: "ODC-SCI public data sets - neurological measurements for clinical risk prediction"
+    path: data/odc_neurological
+    table: odc-sci_1282.csv            # 61 rows x 67 cols
+    dictionary: odc-sci_1282_dict.csv
+    role: "Optional recovery-prediction MLP (tabular only; not linked to MRI IDs)"
+
+  odc_sci_recovery:
+    proposal_name: "ODC-SCI public data sets - recovery-related outcomes"
+    path: data/odc_recovery
+    table: odc-sci_1479.csv            # 115 rows x 458 cols
+    dictionary: odc-sci_1479_dict.csv
+    role: "Optional recovery-prediction MLP (tabular only; not linked to MRI IDs)"
+
+baseline:
+  name: "SCIsegV2"
+  weights_zip: weights/sciseg/model_SCIsegV2_r20240729.zip
+  weights_url: "https://github.com/ivadomed/model_seg_sci/releases/download/r20240729/model_SCIsegV2_r20240729.zip"
+  release_page: "https://github.com/ivadomed/model_seg_sci/releases/tag/r20240729"
+  sct_task: "lesion_sci_t2"
+  sct_command_example: "sct_deepseg lesion_sci_t2 -i input_T2w.nii.gz"
+  paper_reference_dice: {cord: 0.92, lesion: 0.61}

@@ -1,0 +1,13 @@
+subject_id,cord_vox,lesion_vox,has_lesion,raw_values,wall_time_sec,peak_gpu_mem_mb,crop_cord_vox,crop_lesion_vox,crop_box_matches
+SCI/102_SCI_ProcData,9709,619,True,sc_seg=1|lesion_seg=1,nan,nan,12605,837,True
+SCI/15_SCI_ProcData,7775,74,True,sc_seg=1|lesion_seg=1,nan,nan,13131,118,True
+SCI/16_SCI_ProcData,8449,229,True,sc_seg=1|lesion_seg=1,nan,nan,13356,402,True
+SCI/25_SCI_ProcData,9168,223,True,sc_seg=1|lesion_seg=1,nan,nan,14610,417,True
+SCI/26_SCI_ProcData,9035,199,True,sc_seg=1|lesion_seg=1,nan,nan,15174,389,True
+SCI/30_SCI_ProcData,6921,181,True,sc_seg=1|lesion_seg=1,nan,nan,10589,317,True
+SCI/31_SCI_ProcData,7678,181,True,sc_seg=1|lesion_seg=1,nan,nan,11113,335,True
+SCI/42_SCI_ProcData,8467,100,True,sc_seg=1|lesion_seg=1,nan,nan,11582,199,True
+SCI/44_SCI_ProcData,8800,324,True,sc_seg=1|lesion_seg=1,nan,nan,13351,618,True
+SCI/81_SCI_ProcData,9385,214,True,sc_seg=1|lesion_seg=1,nan,nan,14343,253,True
+SCI/90_SCI_ProcData,7653,338,True,sc_seg=1|lesion_seg=1,nan,nan,11761,650,True
+SCI/95_SCI_ProcData,6689,61,True,sc_seg=1|lesion_seg=1,nan,nan,9584,103,True

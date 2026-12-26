@@ -1,0 +1,6 @@
+{
+  "best_single": "sci_unet2d_msinit",
+  "best_single_seed": 43,
+  "best_overall": "sci_multichannel_msinit",
+  "best_overall_seed": 44
+}
